@@ -3,13 +3,26 @@ import { generateAccessToken, generateRefreshToken } from '../middleware/auth.js
 
 export const signup = async (req, res, next) => {
   try {
-    const { name, email, password, branch, batch } = req.body;
+    const {
+      name,
+      email,
+      password,
+      branch,
+      batch,
+      college,
+      cgpa,
+      graduationYear,
+      phone,
+      location,
+      github,
+      linkedin,
+    } = req.body;
 
     // Validation
     if (!name || !email || !password || !branch || !batch) {
       return res.status(400).json({
         success: false,
-        message: 'All fields are required',
+        message: 'All required fields must be provided',
       });
     }
 
@@ -36,6 +49,13 @@ export const signup = async (req, res, next) => {
       passwordHash: password,
       branch,
       batch,
+      college,
+      cgpa,
+      graduationYear,
+      phone,
+      location,
+      github,
+      linkedin,
     });
 
     // Generate tokens
@@ -119,11 +139,19 @@ export const getProfile = async (req, res, next) => {
 
 export const updateProfile = async (req, res, next) => {
   try {
-    const { name, branch, batch } = req.body;
+    const updates = { ...req.body, updatedAt: Date.now() };
+
+    // Remove any fields that shouldn't be updated directly
+    delete updates.email;
+    delete updates.passwordHash;
+    delete updates.plan;
+    delete updates.applicationLimit;
+    delete updates.isEmailVerified;
+    delete updates.createdAt;
 
     const user = await User.findByIdAndUpdate(
       req.userId,
-      { name, branch, batch, updatedAt: Date.now() },
+      updates,
       { new: true, runValidators: true }
     );
 

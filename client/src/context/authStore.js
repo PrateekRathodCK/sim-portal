@@ -5,6 +5,7 @@ export const useAuthStore = create((set) => ({
   user: null,
   isAuthenticated: false,
   isLoading: false,
+  isInitializing: true, // Track if we're still checking localStorage
   error: null,
 
   login: async (email, password) => {
@@ -27,16 +28,10 @@ export const useAuthStore = create((set) => ({
     }
   },
 
-  signup: async (name, email, password, branch, batch) => {
+  signup: async (userData) => {
     set({ isLoading: true, error: null });
     try {
-      const response = await auth.signup({
-        name,
-        email,
-        password,
-        branch,
-        batch,
-      });
+      const response = await auth.signup(userData);
       const { user, accessToken, refreshToken } = response.data;
 
       localStorage.setItem('accessToken', accessToken);
@@ -60,12 +55,33 @@ export const useAuthStore = create((set) => ({
     set({ user: null, isAuthenticated: false });
   },
 
+  fetchProfile: async () => {
+    try {
+      const response = await auth.getProfile();
+      const { user } = response.data;
+      localStorage.setItem('user', JSON.stringify(user));
+      set({ user });
+    } catch (error) {
+      console.error('Failed to fetch profile:', error);
+    }
+  },
+
   initializeFromStorage: () => {
     const token = localStorage.getItem('accessToken');
     const user = localStorage.getItem('user');
 
     if (token && user) {
-      set({ user: JSON.parse(user), isAuthenticated: true });
+      try {
+        set({ user: JSON.parse(user), isAuthenticated: true, isInitializing: false });
+      } catch (e) {
+        // If parsing fails, clear invalid data
+        localStorage.removeItem('accessToken');
+        localStorage.removeItem('refreshToken');
+        localStorage.removeItem('user');
+        set({ isInitializing: false });
+      }
+    } else {
+      set({ isInitializing: false });
     }
   },
 

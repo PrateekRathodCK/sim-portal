@@ -4,6 +4,7 @@ import { useCompanyStore } from '../context/companyStore.js';
 import { coach } from '../api/endpoints.js';
 import { useNavigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
+import Header from '../components/Header.jsx';
 
 export default function AICoach() {
   const navigate = useNavigate();
@@ -50,23 +51,16 @@ export default function AICoach() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">
-            🤖 AI Placement Coach
-          </h1>
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700"
-          >
-            Back
-          </button>
-        </div>
+    <div className="min-h-screen bg-background text-white">
+      <Header />
+      <div className="max-w-4xl mx-auto p-6">
+        <h1 className="text-3xl font-bold text-white mb-8">
+          🤖 AI Placement Coach
+        </h1>
 
         {/* Input Section */}
-        <div className="bg-white rounded-lg shadow p-6 mb-6">
-          <h2 className="text-xl font-semibold text-gray-800 mb-4">
+        <div className="bg-card/60 border border-white/10 rounded-lg shadow p-6 mb-6">
+          <h2 className="text-xl font-semibold text-white mb-4">
             Generate Your Study Plan
           </h2>
 
@@ -78,13 +72,13 @@ export default function AICoach() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
             <div>
-              <label className="block text-gray-700 font-medium mb-2">
+              <label className="block text-gray-300 font-medium mb-2">
                 Select Company
               </label>
               <select
                 value={selectedCompany}
                 onChange={(e) => setSelectedCompany(e.target.value)}
-                className="w-full border border-gray-300 rounded px-3 py-2"
+                className="w-full border border-white/10 bg-white/5 text-white rounded px-3 py-2"
               >
                 <option value="">Choose a company...</option>
                 {companies.map((company) => (
@@ -96,7 +90,7 @@ export default function AICoach() {
             </div>
 
             <div>
-              <label className="block text-gray-700 font-medium mb-2">
+              <label className="block text-gray-300 font-medium mb-2">
                 Days Until Deadline
               </label>
               <input
@@ -105,7 +99,7 @@ export default function AICoach() {
                 onChange={(e) => setDaysLeft(e.target.value)}
                 min="1"
                 max="365"
-                className="w-full border border-gray-300 rounded px-3 py-2"
+                className="w-full border border-white/10 bg-white/5 text-white rounded px-3 py-2"
               />
             </div>
 
@@ -113,7 +107,7 @@ export default function AICoach() {
               <button
                 onClick={handleGeneratePlan}
                 disabled={loading}
-                className="w-full bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 disabled:bg-gray-400 font-semibold"
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 rounded hover:from-blue-700 hover:to-purple-700 disabled:bg-gray-400 font-semibold"
               >
                 {loading ? 'Generating...' : 'Generate Plan'}
               </button>
@@ -123,8 +117,8 @@ export default function AICoach() {
 
         {/* Study Plan Display */}
         {studyPlan && (
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-2xl font-bold text-gray-800 mb-4">
+          <div className="bg-card/60 border border-white/10 rounded-lg shadow p-6">
+            <h2 className="text-2xl font-bold text-white mb-4">
               Your Personalized Study Plan
             </h2>
             <div className="prose prose-sm max-w-none">
@@ -138,11 +132,11 @@ export default function AICoach() {
 
         {/* Help Section */}
         {!studyPlan && (
-          <div className="bg-blue-50 border border-blue-200 rounded-lg p-6">
-            <h3 className="text-lg font-semibold text-blue-900 mb-2">
+          <div className="bg-white/5 border border-white/10 rounded-lg p-6">
+            <h3 className="text-lg font-semibold text-white mb-2">
               How to Use AI Coach
             </h3>
-            <ul className="text-blue-800 space-y-2">
+            <ul className="text-gray-300 space-y-2">
               <li>
                 ✓ Select a company from our curated list with real interview data
               </li>

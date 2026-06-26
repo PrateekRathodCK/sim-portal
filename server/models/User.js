@@ -36,6 +36,43 @@ const userSchema = new mongoose.Schema(
       min: 2020,
       max: 2030,
     },
+    college: {
+      type: String,
+      trim: true,
+      maxlength: [100, 'College name cannot exceed 100 characters'],
+    },
+    cgpa: {
+      type: Number,
+      min: 0,
+      max: 10,
+    },
+    graduationYear: {
+      type: Number,
+      min: 2020,
+      max: 2035,
+    },
+    phone: {
+      type: String,
+      trim: true,
+      maxlength: [20, 'Phone number cannot exceed 20 characters'],
+    },
+    location: {
+      type: String,
+      trim: true,
+      maxlength: [100, 'Location cannot exceed 100 characters'],
+    },
+    github: {
+      type: String,
+      trim: true,
+    },
+    linkedin: {
+      type: String,
+      trim: true,
+    },
+    resume: {
+      type: String,
+      trim: true,
+    },
     plan: {
       type: String,
       enum: ['free', 'premium'],
@@ -48,6 +85,12 @@ const userSchema = new mongoose.Schema(
     isEmailVerified: {
       type: Boolean,
       default: false,
+    },
+    usageStats: {
+      applicationsUsed: { type: Number, default: 0 },
+      aiPlansUsed: { type: Number, default: 0 },
+      storageUsed: { type: Number, default: 0 }, // in MB
+      resumeReviewsUsed: { type: Number, default: 0 },
     },
     createdAt: {
       type: Date,

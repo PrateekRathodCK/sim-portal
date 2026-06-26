@@ -12,6 +12,13 @@ export default function Signup() {
     password: '',
     branch: 'CSE',
     batch: new Date().getFullYear(),
+    college: '',
+    cgpa: '',
+    graduationYear: '',
+    phone: '',
+    location: '',
+    github: '',
+    linkedin: '',
   });
 
   const branches = ['CSE', 'ECE', 'ME', 'CE', 'CIVIL', 'ELECTRICAL'];
@@ -30,13 +37,20 @@ export default function Signup() {
     e.preventDefault();
     clearError();
 
-    const { success } = await signup(
-      formData.name,
-      formData.email,
-      formData.password,
-      formData.branch,
-      parseInt(formData.batch)
-    );
+    const { success } = await signup({
+      name: formData.name,
+      email: formData.email,
+      password: formData.password,
+      branch: formData.branch,
+      batch: parseInt(formData.batch),
+      college: formData.college,
+      cgpa: formData.cgpa ? parseFloat(formData.cgpa) : undefined,
+      graduationYear: formData.graduationYear ? parseInt(formData.graduationYear) : undefined,
+      phone: formData.phone,
+      location: formData.location,
+      github: formData.github,
+      linkedin: formData.linkedin,
+    });
 
     if (success) {
       navigate('/dashboard');
@@ -44,27 +58,70 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
+    <div style={{
+      minHeight: '100vh',
+      background: '#0B0B0F',
+      fontFamily: 'Inter, system-ui, sans-serif',
+      color: '#FFFFFF',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '16px',
+    }}>
+      <div style={{
+        background: '#171717',
+        borderRadius: '12px',
+        border: '1px solid rgba(255,255,255,0.08)',
+        padding: '32px',
+        width: '100%',
+        maxWidth: '400px',
+      }}>
         <div className="flex items-center justify-center mb-8">
-          <FiBookOpen className="text-3xl text-indigo-600 mr-2" />
-          <h1 className="text-3xl font-bold text-gray-800">PlacementTracker</h1>
+          <FiBookOpen className="text-3xl text-indigo-400 mr-2" />
+          <h1 className="text-3xl font-bold text-white">PlacementTracker</h1>
         </div>
 
-        <h2 className="text-2xl font-semibold text-gray-700 mb-6 text-center">
+        <h2 style={{
+          fontSize: '24px',
+          fontWeight: 600,
+          color: '#FFFFFF',
+          marginBottom: '24px',
+          textAlign: 'center',
+        }}>
           Create Account
         </h2>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+          <div style={{
+            background: 'rgba(239, 68, 68, 0.1)',
+            border: '1px solid rgba(239, 68, 68, 0.2)',
+            color: '#FCA5A5',
+            padding: '12px 16px',
+            borderRadius: '8px',
+            marginBottom: '16px',
+            fontSize: '14px',
+          }}>
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label className="block text-gray-700 font-medium mb-2">Name</label>
-            <div className="flex items-center border border-gray-300 rounded px-3 py-2">
+            <label style={{
+              display: 'block',
+              color: '#D1D5DB',
+              fontWeight: 500,
+              marginBottom: '8px',
+              fontSize: '14px',
+            }}>Name</label>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              background: 'rgba(255,255,255,0.04)',
+            }}>
               <FiUser className="text-gray-400 mr-2" />
               <input
                 type="text"
@@ -72,15 +129,34 @@ export default function Signup() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="flex-1 outline-none"
+                style={{
+                  flex: 1,
+                  outline: 'none',
+                  background: 'transparent',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
                 placeholder="Your name"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-gray-700 font-medium mb-2">Email</label>
-            <div className="flex items-center border border-gray-300 rounded px-3 py-2">
+            <label style={{
+              display: 'block',
+              color: '#D1D5DB',
+              fontWeight: 500,
+              marginBottom: '8px',
+              fontSize: '14px',
+            }}>Email</label>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              background: 'rgba(255,255,255,0.04)',
+            }}>
               <FiMail className="text-gray-400 mr-2" />
               <input
                 type="email"
@@ -88,15 +164,34 @@ export default function Signup() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="flex-1 outline-none"
+                style={{
+                  flex: 1,
+                  outline: 'none',
+                  background: 'transparent',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
                 placeholder="your@email.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-gray-700 font-medium mb-2">Password</label>
-            <div className="flex items-center border border-gray-300 rounded px-3 py-2">
+            <label style={{
+              display: 'block',
+              color: '#D1D5DB',
+              fontWeight: 500,
+              marginBottom: '8px',
+              fontSize: '14px',
+            }}>Password</label>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              background: 'rgba(255,255,255,0.04)',
+            }}>
               <FiLock className="text-gray-400 mr-2" />
               <input
                 type="password"
@@ -105,23 +200,112 @@ export default function Signup() {
                 onChange={handleChange}
                 required
                 minLength="6"
-                className="flex-1 outline-none"
+                style={{
+                  flex: 1,
+                  outline: 'none',
+                  background: 'transparent',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
                 placeholder="Minimum 6 characters"
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div>
+            <label style={{
+              display: 'block',
+              color: '#D1D5DB',
+              fontWeight: 500,
+              marginBottom: '8px',
+              fontSize: '14px',
+            }}>College (optional)</label>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              background: 'rgba(255,255,255,0.04)',
+            }}>
+              <FiBookOpen className="text-gray-400 mr-2" />
+              <input
+                type="text"
+                name="college"
+                value={formData.college}
+                onChange={handleChange}
+                style={{
+                  flex: 1,
+                  outline: 'none',
+                  background: 'transparent',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
+                placeholder="Your college (optional)"
+              />
+            </div>
+          </div>
+
+          <div style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(2, 1fr)',
+            gap: '12px',
+          }}>
             <div>
-              <label className="block text-gray-700 font-medium mb-2">Branch</label>
+              <label style={{
+                display: 'block',
+                color: '#D1D5DB',
+                fontWeight: 500,
+                marginBottom: '8px',
+                fontSize: '14px',
+              }}>CGPA (optional)</label>
+              <input
+                type="number"
+                name="cgpa"
+                value={formData.cgpa}
+                onChange={handleChange}
+                min="0"
+                max="10"
+                step="0.1"
+                style={{
+                  width: '100%',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '8px',
+                  padding: '8px 12px',
+                  outline: 'none',
+                  background: 'rgba(255,255,255,0.04)',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
+              />
+            </div>
+
+            <div>
+              <label style={{
+                display: 'block',
+                color: '#D1D5DB',
+                fontWeight: 500,
+                marginBottom: '8px',
+                fontSize: '14px',
+              }}>Branch</label>
               <select
                 name="branch"
                 value={formData.branch}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded px-3 py-2 outline-none"
+                style={{
+                  width: '100%',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '8px',
+                  padding: '8px 12px',
+                  outline: 'none',
+                  background: '#171717',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                }}
               >
                 {branches.map((branch) => (
-                  <option key={branch} value={branch}>
+                  <option key={branch} value={branch} style={{ background: '#171717', color: '#FFFFFF' }}>
                     {branch}
                   </option>
                 ))}
@@ -129,15 +313,59 @@ export default function Signup() {
             </div>
 
             <div>
-              <label className="block text-gray-700 font-medium mb-2">Batch</label>
+              <label style={{
+                display: 'block',
+                color: '#D1D5DB',
+                fontWeight: 500,
+                marginBottom: '8px',
+                fontSize: '14px',
+              }}>Graduation Year (optional)</label>
+              <input
+                type="number"
+                name="graduationYear"
+                value={formData.graduationYear}
+                onChange={handleChange}
+                min="2020"
+                max="2035"
+                style={{
+                  width: '100%',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '8px',
+                  padding: '8px 12px',
+                  outline: 'none',
+                  background: 'rgba(255,255,255,0.04)',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
+              />
+            </div>
+
+            <div>
+              <label style={{
+                display: 'block',
+                color: '#D1D5DB',
+                fontWeight: 500,
+                marginBottom: '8px',
+                fontSize: '14px',
+              }}>Batch</label>
               <select
                 name="batch"
                 value={formData.batch}
                 onChange={handleChange}
-                className="w-full border border-gray-300 rounded px-3 py-2 outline-none"
+                style={{
+                  width: '100%',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '8px',
+                  padding: '8px 12px',
+                  outline: 'none',
+                  background: '#171717',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                  cursor: 'pointer',
+                }}
               >
                 {years.map((year) => (
-                  <option key={year} value={year}>
+                  <option key={year} value={year} style={{ background: '#171717', color: '#FFFFFF' }}>
                     {year}
                   </option>
                 ))}
@@ -148,15 +376,37 @@ export default function Signup() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-indigo-600 text-white py-2 rounded font-semibold hover:bg-indigo-700 disabled:bg-gray-400 transition"
+            style={{
+              width: '100%',
+              background: '#4F46E5',
+              color: '#FFFFFF',
+              padding: '10px',
+              borderRadius: '8px',
+              fontWeight: 600,
+              fontSize: '14px',
+              border: 'none',
+              cursor: isLoading ? 'not-allowed' : 'pointer',
+              opacity: isLoading ? 0.6 : 1,
+              transition: 'background 0.15s',
+              marginTop: '8px',
+            }}
           >
             {isLoading ? 'Creating account...' : 'Sign Up'}
           </button>
         </form>
 
-        <p className="text-center text-gray-600 mt-6">
+        <p style={{
+          textAlign: 'center',
+          color: '#9CA3AF',
+          marginTop: '24px',
+          fontSize: '14px',
+        }}>
           Already have an account?{' '}
-          <a href="/login" className="text-indigo-600 font-semibold hover:underline">
+          <a href="/login" style={{
+            color: '#A5B4FC',
+            fontWeight: 600,
+            textDecoration: 'none',
+          }}>
             Login
           </a>
         </p>

@@ -31,27 +31,70 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="bg-white rounded-lg shadow-2xl p-8 w-full max-w-md">
+    <div style={{
+      minHeight: '100vh',
+      background: '#0B0B0F',
+      fontFamily: 'Inter, system-ui, sans-serif',
+      color: '#FFFFFF',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '16px',
+    }}>
+      <div style={{
+        background: '#171717',
+        borderRadius: '12px',
+        border: '1px solid rgba(255,255,255,0.08)',
+        padding: '32px',
+        width: '100%',
+        maxWidth: '400px',
+      }}>
         <div className="flex items-center justify-center mb-8">
-          <FiBookOpen className="text-3xl text-indigo-600 mr-2" />
-          <h1 className="text-3xl font-bold text-gray-800">PlacementTracker</h1>
+          <FiBookOpen className="text-3xl text-indigo-400 mr-2" />
+          <h1 className="text-3xl font-bold text-white">PlacementTracker</h1>
         </div>
 
-        <h2 className="text-2xl font-semibold text-gray-700 mb-6 text-center">
+        <h2 style={{
+          fontSize: '24px',
+          fontWeight: 600,
+          color: '#FFFFFF',
+          marginBottom: '24px',
+          textAlign: 'center',
+        }}>
           Welcome Back
         </h2>
 
         {error && (
-          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded mb-4">
+          <div style={{
+            background: 'rgba(239, 68, 68, 0.1)',
+            border: '1px solid rgba(239, 68, 68, 0.2)',
+            color: '#FCA5A5',
+            padding: '12px 16px',
+            borderRadius: '8px',
+            marginBottom: '16px',
+            fontSize: '14px',
+          }}>
             {error}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
-            <label className="block text-gray-700 font-medium mb-2">Email</label>
-            <div className="flex items-center border border-gray-300 rounded px-3 py-2">
+            <label style={{
+              display: 'block',
+              color: '#D1D5DB',
+              fontWeight: 500,
+              marginBottom: '8px',
+              fontSize: '14px',
+            }}>Email</label>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              background: 'rgba(255,255,255,0.04)',
+            }}>
               <FiMail className="text-gray-400 mr-2" />
               <input
                 type="email"
@@ -59,15 +102,34 @@ export default function Login() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="flex-1 outline-none"
+                style={{
+                  flex: 1,
+                  outline: 'none',
+                  background: 'transparent',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
                 placeholder="your@email.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-gray-700 font-medium mb-2">Password</label>
-            <div className="flex items-center border border-gray-300 rounded px-3 py-2">
+            <label style={{
+              display: 'block',
+              color: '#D1D5DB',
+              fontWeight: 500,
+              marginBottom: '8px',
+              fontSize: '14px',
+            }}>Password</label>
+            <div style={{
+              display: 'flex',
+              alignItems: 'center',
+              border: '1px solid rgba(255,255,255,0.08)',
+              borderRadius: '8px',
+              padding: '10px 12px',
+              background: 'rgba(255,255,255,0.04)',
+            }}>
               <FiLock className="text-gray-400 mr-2" />
               <input
                 type="password"
@@ -75,7 +137,13 @@ export default function Login() {
                 value={formData.password}
                 onChange={handleChange}
                 required
-                className="flex-1 outline-none"
+                style={{
+                  flex: 1,
+                  outline: 'none',
+                  background: 'transparent',
+                  color: '#FFFFFF',
+                  fontSize: '14px',
+                }}
                 placeholder="Enter your password"
               />
             </div>
@@ -84,15 +152,37 @@ export default function Login() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-indigo-600 text-white py-2 rounded font-semibold hover:bg-indigo-700 disabled:bg-gray-400 transition"
+            style={{
+              width: '100%',
+              background: '#4F46E5',
+              color: '#FFFFFF',
+              padding: '10px',
+              borderRadius: '8px',
+              fontWeight: 600,
+              fontSize: '14px',
+              border: 'none',
+              cursor: isLoading ? 'not-allowed' : 'pointer',
+              opacity: isLoading ? 0.6 : 1,
+              transition: 'background 0.15s',
+              marginTop: '8px',
+            }}
           >
             {isLoading ? 'Logging in...' : 'Login'}
           </button>
         </form>
 
-        <p className="text-center text-gray-600 mt-6">
+        <p style={{
+          textAlign: 'center',
+          color: '#9CA3AF',
+          marginTop: '24px',
+          fontSize: '14px',
+        }}>
           Don't have an account?{' '}
-          <a href="/signup" className="text-indigo-600 font-semibold hover:underline">
+          <a href="/signup" style={{
+            color: '#A5B4FC',
+            fontWeight: 600,
+            textDecoration: 'none',
+          }}>
             Sign up
           </a>
         </p>

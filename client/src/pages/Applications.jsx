@@ -3,17 +3,18 @@ import { useAuthStore } from '../context/authStore.js';
 import { useApplicationStore } from '../context/applicationStore.js';
 import { FiEdit, FiTrash2, FiPlus } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header.jsx';
 
 const statusColors = {
-  Applied: 'bg-blue-100 text-blue-800',
-  'Resume Shortlisted': 'bg-green-100 text-green-800',
-  'OA Scheduled': 'bg-yellow-100 text-yellow-800',
-  'OA Completed': 'bg-purple-100 text-purple-800',
-  'Technical Interview': 'bg-indigo-100 text-indigo-800',
-  'HR Round': 'bg-pink-100 text-pink-800',
-  'Offer Extended': 'bg-green-100 text-green-800',
-  Rejected: 'bg-red-100 text-red-800',
-  Withdrawn: 'bg-gray-100 text-gray-800',
+  Applied: 'bg-blue-500/20 text-blue-300 border border-blue-500/30',
+  'Resume Shortlisted': 'bg-green-500/20 text-green-300 border border-green-500/30',
+  'OA Scheduled': 'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30',
+  'OA Completed': 'bg-purple-500/20 text-purple-300 border border-purple-500/30',
+  'Technical Interview': 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30',
+  'HR Round': 'bg-pink-500/20 text-pink-300 border border-pink-500/30',
+  'Offer Extended': 'bg-green-500/20 text-green-300 border border-green-500/30',
+  Rejected: 'bg-red-500/20 text-red-300 border border-red-500/30',
+  Withdrawn: 'bg-white/5 text-gray-300 border border-white/10',
 };
 
 export default function Applications() {
@@ -51,41 +52,36 @@ export default function Applications() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-7xl mx-auto">
+    <div className="min-h-screen bg-background text-white">
+      <Header />
+      <div className="max-w-7xl mx-auto p-6">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">My Applications</h1>
+          <h1 className="text-3xl font-bold text-white">My Applications</h1>
           <div className="space-x-2">
             <button
               onClick={() => navigate('/companies')}
-              className="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700 inline-flex items-center"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded hover:from-blue-700 hover:to-purple-700 inline-flex items-center"
             >
               <FiPlus className="mr-2" />
               Add Application
-            </button>
-            <button
-              onClick={() => navigate('/dashboard')}
-              className="bg-gray-600 text-white px-6 py-2 rounded hover:bg-gray-700"
-            >
-              Back
             </button>
           </div>
         </div>
 
         {isLoading ? (
-          <div className="text-center py-12">Loading applications...</div>
+          <div className="text-center py-12 text-gray-300">Loading applications...</div>
         ) : applications.length === 0 ? (
-          <div className="bg-white rounded-lg shadow p-12 text-center">
-            <p className="text-gray-600 mb-4">No applications tracked yet</p>
+          <div className="bg-card/60 rounded-lg border border-white/10 shadow p-12 text-center">
+            <p className="text-gray-400 mb-4">No applications tracked yet</p>
             <button
               onClick={() => navigate('/companies')}
-              className="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2 rounded hover:from-blue-700 hover:to-purple-700"
             >
               Browse Companies
             </button>
           </div>
         ) : (
-          <div className="bg-white rounded-lg shadow overflow-x-auto">
+          <div className="bg-card/60 rounded-lg border border-white/10 shadow overflow-x-auto">
             <table className="w-full">
               <thead className="bg-gray-100">
                 <tr>

@@ -4,6 +4,7 @@ import { useCompanyStore } from '../context/companyStore.js';
 import { useApplicationStore } from '../context/applicationStore.js';
 import { FiSearch, FiChevronRight } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header.jsx';
 
 export default function Companies() {
   const navigate = useNavigate();
@@ -44,27 +45,28 @@ export default function Companies() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl font-bold text-gray-800 mb-8">Company Dashboard</h1>
+    <div className="min-h-screen bg-background text-white">
+      <Header />
+      <div className="max-w-6xl mx-auto p-6">
+        <h1 className="text-3xl font-bold text-white mb-8">Company Dashboard</h1>
 
         {/* Filters */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div className="flex items-center border border-gray-300 rounded px-4 py-2 bg-white">
-            <FiSearch className="text-gray-400 mr-2" />
+          <div className="flex items-center border border-white/10 rounded px-4 py-2 bg-white/5">
+            <FiSearch className="text-blue-300/80 mr-2" />
             <input
               type="text"
               placeholder="Search companies..."
               value={searchQuery}
               onChange={handleSearch}
-              className="flex-1 outline-none"
+              className="flex-1 outline-none bg-transparent text-white placeholder:text-white/40"
             />
           </div>
 
           <select
             value={selectedDifficulty}
             onChange={(e) => setSelectedDifficulty(e.target.value)}
-            className="border border-gray-300 rounded px-4 py-2 bg-white"
+            className="border border-white/10 rounded px-4 py-2 bg-white/5 text-white"
           >
             <option value="">All Difficulties</option>
             <option value="Easy">Easy</option>
@@ -72,12 +74,7 @@ export default function Companies() {
             <option value="Hard">Hard</option>
           </select>
 
-          <button
-            onClick={() => navigate('/dashboard')}
-            className="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700"
-          >
-            Back to Dashboard
-          </button>
+          <div></div> {/* Empty div for grid alignment */}
         </div>
 
         {/* Companies Grid */}
@@ -88,35 +85,35 @@ export default function Companies() {
             {companies.map((company) => (
               <div
                 key={company._id}
-                className="bg-white rounded-lg shadow hover:shadow-lg transition cursor-pointer"
+                className="bg-card/60 rounded-lg border border-white/10 shadow hover:shadow-lg transition cursor-pointer"
               >
                 <div className="p-6">
                   <div className="flex items-start justify-between mb-4">
                     <div>
-                      <h3 className="text-xl font-bold text-gray-800">
+                      <h3 className="text-xl font-bold text-white">
                         {company.name}
                       </h3>
                       <div className="flex items-center mt-2">
-                        <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded">
+                        <span className="inline-block px-3 py-1 bg-white/5 text-blue-300 text-sm rounded border border-white/10">
                           {company.difficulty}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <p className="text-gray-600 text-sm mb-4">{company.description}</p>
+                  <p className="text-gray-400 text-sm mb-4">{company.description}</p>
 
                   <div className="space-y-2 text-sm mb-4">
                     <p>
-                      <span className="font-semibold text-gray-700">Min CGPA:</span>{' '}
+                      <span className="font-semibold text-white/80">Min CGPA:</span>{' '}
                       {company.eligibility?.cgpa}
                     </p>
                     <p>
-                      <span className="font-semibold text-gray-700">CTC:</span> ₹
+                      <span className="font-semibold text-white/80">CTC:</span> ₹
                       {company.salaryDetails?.totalCompensation?.toLocaleString('en-IN')}
                     </p>
                     <p>
-                      <span className="font-semibold text-gray-700">Rounds:</span>{' '}
+                      <span className="font-semibold text-white/80">Rounds:</span>{' '}
                       {company.selectionProcess?.length}
                     </p>
                   </div>
@@ -124,13 +121,13 @@ export default function Companies() {
                   <div className="flex gap-2">
                     <button
                       onClick={() => navigate(`/company/${company._id}`)}
-                      className="flex-1 bg-indigo-50 text-indigo-600 py-2 rounded hover:bg-indigo-100 transition font-semibold"
+                      className="flex-1 bg-white/5 text-blue-300 py-2 rounded hover:bg-white/10 transition font-semibold border border-white/10"
                     >
                       View Details
                     </button>
                     <button
                       onClick={() => handleApply(company)}
-                      className="flex-1 bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition font-semibold"
+                      className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 rounded hover:from-blue-700 hover:to-purple-700 transition font-semibold"
                     >
                       Apply
                     </button>
