@@ -8,6 +8,7 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 // Routes
 import authRoutes from './routes/auth.js';
+import profileRoutes from './routes/profile.js';
 import companyRoutes from './routes/companies.js';
 import applicationRoutes from './routes/applications.js';
 import coachRoutes from './routes/coach.js';
@@ -43,6 +44,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
 app.use('/api/companies', companyRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/coach', coachRoutes);

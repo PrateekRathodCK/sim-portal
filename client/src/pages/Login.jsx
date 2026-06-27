@@ -10,6 +10,7 @@ export default function Login() {
     email: '',
     password: '',
   });
+  const [localError, setLocalError] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -21,12 +22,16 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    clearError();
 
-    const { success } = await login(formData.email, formData.password);
-
-    if (success) {
+    const result = await login(formData.email, formData.password);
+    console.log('Login result:', result);
+    console.log('Error from store:', error);
+    console.log('Local error:', localError);
+    
+    if (result.success) {
       navigate('/dashboard');
+    } else {
+      setLocalError(result.message);
     }
   };
 
@@ -64,7 +69,7 @@ export default function Login() {
           Welcome Back
         </h2>
 
-        {error && (
+        {(error || localError) && (
           <div style={{
             background: 'rgba(239, 68, 68, 0.1)',
             border: '1px solid rgba(239, 68, 68, 0.2)',
@@ -74,7 +79,7 @@ export default function Login() {
             marginBottom: '16px',
             fontSize: '14px',
           }}>
-            {error}
+            {error || localError}
           </div>
         )}
 
